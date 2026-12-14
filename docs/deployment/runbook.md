@@ -32,7 +32,9 @@ Deployment installs `/etc/systemd/system/docker.service.d/nhs-sim-data.conf` wit
 
 Runtime logs are in CloudWatch `/nhs-sim/runtime`, retained for 14 days. Alarms cover host status, data-disk use and memory. The `nhs-sim-monthly` budget tracks `Project=nhs-sim` costs and alerts at 80% of $120. Cost allocation updates can take time to appear. A budget alert does not stop spending.
 
-The `nhs-sim-alerts` SNS topic needs a confirmed email subscription for notifications to reach a person. Email confirmation must be completed by the recipient.
+Host health alarms use the production critical topic for ALARM and the production recovery topic for OK. The template parameters `AlarmTopicArn` and `RecoveryTopicArn` default to that pair. Changing these routes requires an infrastructure update; routine application deployment does not apply the template.
+
+The budget still uses `nhs-sim-alerts`. Its email subscription must be confirmed by the recipient.
 
 Stopping the EC2 host stops its compute charges, but storage, backups and the public IP continue to incur charges. Preserve the data volume and backups unless their deletion is separately requested.
 

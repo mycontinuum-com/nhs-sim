@@ -18,6 +18,16 @@
     "NotificationEmail": {
       "Type": "String",
       "Default": ""
+    },
+    "AlarmTopicArn": {
+      "Type": "String",
+      "Default": "arn:aws:sns:eu-west-2:797629229500:Prod_CloudWatch_CriticalEndpoints_Alarms",
+      "Description": "Production destination for CloudWatch ALARM notifications."
+    },
+    "RecoveryTopicArn": {
+      "Type": "String",
+      "Default": "arn:aws:sns:eu-west-2:797629229500:Prod_CloudWatch_OnCall_Recovery",
+      "Description": "Production destination for CloudWatch OK notifications."
     }
   },
   "Conditions": {
@@ -680,12 +690,12 @@
         "TreatMissingData": "missing",
         "AlarmActions": [
           {
-            "Ref": "Alerts"
+            "Ref": "AlarmTopicArn"
           }
         ],
         "OKActions": [
           {
-            "Ref": "Alerts"
+            "Ref": "RecoveryTopicArn"
           }
         ]
       }
@@ -712,12 +722,12 @@
         "TreatMissingData": "missing",
         "AlarmActions": [
           {
-            "Ref": "Alerts"
+            "Ref": "AlarmTopicArn"
           }
         ],
         "OKActions": [
           {
-            "Ref": "Alerts"
+            "Ref": "RecoveryTopicArn"
           }
         ]
       }
@@ -744,12 +754,12 @@
         "TreatMissingData": "missing",
         "AlarmActions": [
           {
-            "Ref": "Alerts"
+            "Ref": "AlarmTopicArn"
           }
         ],
         "OKActions": [
           {
-            "Ref": "Alerts"
+            "Ref": "RecoveryTopicArn"
           }
         ]
       }
